@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 p-4 header-3d">
+    <h1 class="m-0 fw-bold"><i class="fas fa-list-alt"></i> Search Results</h1>
+    <a href="{{ url_for('index') }}" class="btn btn-light btn-3d">
+        <i class="fas fa-arrow-left"></i> {{ session.get('back_text', 'Back') }}
+    </a>
+</div>
+
+<div class="card card-3d border-0 mb-5">
+    <div class="card-body p-4">
+        
+        {% if results %}
+            <div class="table-responsive" style="max-height: 60vh; overflow-y: auto;">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light sticky-top shadow-sm">
+                        <tr>
+                            <th scope="col" class="text-primary"><i class="fas fa-university"></i> {{ column_name }}</th>
+                            <th scope="col"><i class="fas fa-book"></i> Title</th>
+                            <th scope="col"><i class="fas fa-building"></i> Publisher</th>
+                            <th scope="col"><i class="fas fa-calendar-alt"></i> YOP</th>
+                            <th scope="col"><i class="fas fa-barcode"></i> eISBN</th>
+                            <th scope="col"><i class="fas fa-fingerprint"></i> OCN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in results %}
+                        <tr>
+                            <td>
+                                <span class="badge bg-success shadow-sm px-3 py-2" style="font-size: 0.9rem;">
+                                    {{ row[0] }}
+                                </span>
+                            </td>
+                            <td class="fw-bold">{{ row[1] }}</td>
+                            <td>{{ row[2] }}</td>
+                            <td>{{ row[3] }}</td>
+                            <td>{{ row[4] }}</td>
+                            <td><span class="badge bg-secondary shadow-sm">{{ row[5] }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="text-end mt-3 text-muted small">
+                <em>Found {{ results|length }} result(s).</em>
+            </div>
+
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-search-minus fa-4x text-muted mb-3" style="opacity: 0.5;"></i>
+                <h3 class="fw-bold text-muted">No Records Found</h3>
+                <p class="text-secondary mb-4">We couldn't find any E-Books matching your specific search criteria.</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg btn-3d px-4">
+                    <i class="fas fa-search"></i> Start a New Search
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

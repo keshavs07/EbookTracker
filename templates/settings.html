@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 p-4 header-3d">
+    <h1 class="m-0 fw-bold"><i class="fas fa-cogs"></i> System Settings</h1>
+    <a href="{{ url_for('index') }}" class="btn btn-light btn-3d">
+        <i class="fas fa-arrow-left"></i> {{ session.get('back_text', 'Back') }}
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card card-3d border-0 h-100">
+            <div class="card-body p-4">
+                <h4 class="mb-4 text-muted fw-bold"><i class="fas fa-sliders-h"></i> Preferences</h4>
+                
+                <form action="{{ url_for('settings') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">University:</label>
+                        <select name="university" class="form-select form-select-lg shadow-sm">
+                            {% for uni in universities %}
+                                <option value="{{ uni }}" {% if current_uni == uni %}selected{% endif %}>{{ uni }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Language:</label>
+                        <select name="language" class="form-select form-select-lg shadow-sm">
+                            <option value="English" {% if current_lang == 'English' %}selected{% endif %}>English</option>
+                            <option value="French" {% if current_lang == 'French' %}selected{% endif %}>French</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Theme:</label>
+                        <select name="theme" class="form-select form-select-lg shadow-sm">
+                            <option value="Light" {% if current_theme == 'Light' %}selected{% endif %}>Light</option>
+                            <option value="Dark" {% if current_theme == 'Dark' %}selected{% endif %}>Dark</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-3d w-100 mt-2">
+                        <i class="fas fa-save"></i> Save Preferences
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card card-3d border-0 h-100">
+            <div class="card-body p-4">
+                <h4 class="mb-4 text-muted fw-bold"><i class="fas fa-database"></i> Database Management</h4>
+                
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-success"><i class="fas fa-file-excel"></i> Upload New Excel File:</label>
+                    <form action="{{ url_for('settings') }}" method="POST" enctype="multipart/form-data" class="d-flex gap-2">
+                        <input type="file" name="upload_excel" class="form-control shadow-sm" accept=".xlsx" required>
+                        <button type="submit" class="btn btn-success btn-3d px-4"><i class="fas fa-upload"></i> Upload</button>
+                    </form>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-warning" style="color: #d39e00 !important;"><i class="fas fa-sync-alt"></i> Update Existing Excel File:</label>
+                    <form action="{{ url_for('settings') }}" method="POST" enctype="multipart/form-data" class="d-flex gap-2">
+                        <input type="file" name="update_excel" class="form-control shadow-sm" accept=".xlsx" required>
+                        <button type="submit" class="btn btn-warning btn-3d text-white px-4"><i class="fas fa-redo"></i> Update</button>
+                    </form>
+                </div>
+                
+                <hr class="mt-4 mb-4" style="opacity: 0.1;">
+                
+                <h5 class="text-muted fw-bold mb-3"><i class="fas fa-link"></i> Useful Links</h5>
+                <div class="d-flex flex-column gap-2">
+                    <a href='https://github.com/eppenney/eBook-Perpetual-Access-Rights-Tracker' target="_blank" class="btn btn-outline-dark text-start shadow-sm">
+                        <i class="fab fa-github fa-lg me-2"></i> GitHub Repository
+                    </a>
+                    <a href='https://library.upei.ca/test-page-ebooks-perpetual-access-project' target="_blank" class="btn btn-outline-info text-start shadow-sm">
+                        <i class="fas fa-globe fa-lg me-2"></i> CRKN Website
+                    </a>
+                    <a href='https://docs.google.com/document/d/1WpkBks878B0UqZ4B9M9x2_BvXOmELUYcu7Ka0_GFJaY/edit' target="_blank" class="btn btn-outline-primary text-start shadow-sm">
+                        <i class="fas fa-file-alt fa-lg me-2"></i> Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

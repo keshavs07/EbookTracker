@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 p-4 header-3d">
+    <h1 class="m-0 fw-bold"><i class="fas fa-book-open"></i> ePAT Tracker</h1>
+    <a href="{{ url_for('settings') }}" class="btn btn-light btn-3d">
+        <i class="fas fa-cog"></i> Settings
+    </a>
+</div>
+
+<div class="card card-3d border-0">
+    <div class="card-body p-5">
+        <h4 class="mb-4 text-center text-muted fw-bold">Search E-Book Access Rights</h4>
+        
+        <form action="{{ url_for('search') }}" method="POST">
+            <div id="search-rows">
+                <div class="search-row row g-2 align-items-center mb-3">
+                    <div class="col-md-5">
+                        <input type="text" name="title_input[]" class="form-control form-control-lg shadow-sm" required placeholder="Enter search term...">
+                    </div>
+                    <div class="col-md-3">
+                        <select name="search_by[]" class="form-select form-select-lg shadow-sm">
+                            {% for field in fields %}
+                                <option value="{{ field }}">{{ field }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex gap-2">
+                        <button type="button" class="btn btn-success btn-3d flex-grow-1" onclick="addRow()">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                        <button type="button" class="btn btn-danger btn-3d flex-grow-1" onclick="removeRow(this)">
+                            <i class="fas fa-minus"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary btn-lg btn-3d px-5 rounded-pill w-50">
+                    <i class="fas fa-search"></i> Search Database
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const fields = {{ fields | default([]) | tojson }};
+    
+    function addRow() {
+        const container = document.getElementById('search-rows');
+        const row = document.createElement('div');
+        row.className = 'search-row row g-2 align-items-center mb-3 fade-in';
+        
+        let options = fields.map(f => `<option value="${f}">${f}</option>`).join('');
+        
+        row.innerHTML = `
+            <div class="col-md-2">
+                <select name="operator[]" class="form-select form-select-lg shadow-sm">
+                    <option value="AND">AND</option>
+                    <option value="OR">OR</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="title_input[]" class="form-control form-control-lg shadow-sm" required placeholder="Search term...">
+            </div>
+            <div class="col-md-3">
+                <select name="search_by[]" class="form-select form-select-lg shadow-sm">${options}</select>
+            </div>
+            <div class="col-md-3">
+                <button type="button" class="btn btn-danger btn-3d w-100" onclick="removeRow(this)">
+                    <i class="fas fa-trash-alt"></i> Remove
+                </button>
+            </div>
+        `;
+        container.appendChild(row);
+    }
+
+    function removeRow(btn) {
+        if (document.querySelectorAll('.search-row').length > 1) {
+            let row = btn.closest('.search-row');
+            row.remove();
+        }
+    }
+</script>
+{% endblock %}

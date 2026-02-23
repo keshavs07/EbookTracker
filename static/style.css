@@ -1,0 +1,106 @@
+/* --- BASE THEME VARIABLES --- */
+:root {
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --text-color: #333;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --header-bg: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body.dark-theme {
+    --bg-gradient: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
+    --text-color: #f4f4f4;
+    --card-bg: rgba(40, 40, 40, 0.95);
+    --header-bg: linear-gradient(135deg, #1a5b7d 0%, #0c3851 100%);
+    --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+/* --- GLOBAL STYLES --- */
+body {
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Override Bootstrap text color for dark mode */
+body.dark-theme h1, body.dark-theme h4 {
+    color: #fff !important;
+}
+
+/* --- 3D HEADER BOX --- */
+.header-3d {
+    background: var(--header-bg);
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px var(--shadow-color), inset 0 2px 5px rgba(255,255,255,0.3);
+    transform: perspective(1000px) translateZ(0);
+    transition: transform 0.3s ease;
+}
+.header-3d:hover {
+    transform: perspective(1000px) translateZ(10px);
+}
+
+/* --- 3D SEARCH CARD --- */
+.card-3d {
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px var(--shadow-color);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.card-3d:hover {
+    box-shadow: 0 25px 50px var(--shadow-color);
+    transform: translateY(-5px);
+}
+
+/* --- 3D TACTILE BUTTONS --- */
+.btn-3d {
+    position: relative;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.1s ease;
+    /* Creating the 3D 'lip' at the bottom of the button */
+    box-shadow: 0 5px 0 rgba(0,0,0,0.2), 0 10px 10px rgba(0,0,0,0.1);
+}
+
+.btn-3d:active {
+    /* When clicked, the button moves down and the lip shrinks */
+    transform: translateY(5px);
+    box-shadow: 0 0px 0 rgba(0,0,0,0.2), 0 5px 5px rgba(0,0,0,0.1);
+}
+
+/* Customizing specific button colors for the 3D lip */
+.btn-primary.btn-3d { background-color: #007bff; box-shadow: 0 5px 0 #0056b3, 0 10px 10px rgba(0,0,0,0.1); }
+.btn-primary.btn-3d:active { box-shadow: 0 0px 0 #0056b3; }
+
+.btn-success.btn-3d { background-color: #28a745; box-shadow: 0 5px 0 #1e7e34, 0 10px 10px rgba(0,0,0,0.1); }
+.btn-success.btn-3d:active { box-shadow: 0 0px 0 #1e7e34; }
+
+.btn-danger.btn-3d { background-color: #dc3545; box-shadow: 0 5px 0 #bd2130, 0 10px 10px rgba(0,0,0,0.1); }
+.btn-danger.btn-3d:active { box-shadow: 0 0px 0 #bd2130; }
+
+.btn-light.btn-3d { background-color: #f8f9fa; color: #333; box-shadow: 0 5px 0 #dae0e5, 0 10px 10px rgba(0,0,0,0.1); }
+.btn-light.btn-3d:active { box-shadow: 0 0px 0 #dae0e5; }
+
+/* --- ANIMATIONS --- */
+.fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inputs styling */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+    border-color: #007bff;
+}
